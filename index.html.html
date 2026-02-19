@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBYX Project Archive — ENSI AI Club 2025-2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   ORBYX ARCHIVE — Design System
+   Educational Archive / Engineering Documentation Aesthetic
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Color palette — inspired by technical blueprints */
+  --blueprint-bg: #0a0e1a;
+  --blueprint-paper: #f8f9fa;
+  --blueprint-blue: #0066cc;
+  --blueprint-cyan: #00d4ff;
+  --blueprint-amber: #ffb020;
+  --blueprint-red: #ff4757;
+  --blueprint-green: #1dd1a1;
+  --blueprint-purple: #8b5cf6;
+  
+  /* Text */
+  --text-primary: #1a1d29;
+  --text-secondary: #64748b;
+  --text-tertiary: #94a3b8;
+  
+  /* Backgrounds */
+  --bg-light: #ffffff;
+  --bg-surface: #f8f9fa;
+  --bg-elevated: #ffffff;
+  
+  /* Borders */
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+  
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Source Serif 4', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-light);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ HEADER / ARCHIVE TITLE ═══════════════════════════════════ */
+
+.archive-header {
+  background: var(--blueprint-bg);
+  color: white;
+  padding: 80px 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.archive-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,102,204,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,102,204,0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.archive-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blueprint-cyan);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.archive-label::before {
+  content: '';
+  width: 40px;
+  height: 2px;
+  background: var(--blueprint-cyan);
+}
+
+.archive-title {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.archive-title .highlight {
+  color: var(--blueprint-cyan);
+}
+
+.archive-meta {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.5);
+}
+
+.meta-value {
+  font-weight: 600;
+  color: white;
+}
+
+/* ═══ NAVIGATION ═══════════════════════════════════════════════ */
+
+.archive-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248,249,250,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 40px;
+}
+
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.nav-content::-webkit-scrollbar { height: 3px; }
+.nav-content::-webkit-scrollbar-thumb { background: var(--blueprint-blue); }
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: 20px 24px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--blueprint-blue);
+  border-color: var(--blueprint-blue);
+}
+
+/* ═══ MAIN CONTENT LAYOUT ═════════════════════════════════════ */
+
+.archive-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+/* ═══ SECTION HEADERS ═════════════════════════════════════════ */
+
+.section {
+  margin-bottom: 120px;
+  scroll-margin-top: 80px;
+}
+
+.section-header {
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blueprint-blue);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* ═══ PROSE CONTENT ═══════════════════════════════════════════ */
+
+.prose {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-surface);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--blueprint-blue);
+  border: 1px solid var(--border-light);
+}
+
+/* ═══ TASK CARDS ══════════════════════════════════════════════ */
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.task-card {
+  background: white;
+  border: 2px solid var(--border-light);
+  border-radius: 12px;
+  padding: 32px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--task-color), transparent);
+}
+
+.task-card:hover {
+  border-color: var(--task-color);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}
+
+/* Task color coding */
+.task-card.task-1 { --task-color: var(--blueprint-blue); }
+.task-card.task-2 { --task-color: var(--blueprint-cyan); }
+.task-card.task-3 { --task-color: var(--blueprint-amber); }
+.task-card.task-4 { --task-color: var(--blueprint-purple); }
+.task-card.task-5 { --task-color: var(--blueprint-green); }
+
+.task-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--task-color);
+  margin-bottom: 12px;
+}
+
+.task-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.task-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.task-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.topic-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--text-secondary);
+}
+
+.task-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--task-color);
+  display: block;
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* ═══ DATA TABLE ══════════════════════════════════════════════ */
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 32px 0;
+  background: white;
+  border: 2px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.data-table thead {
+  background: var(--bg-surface);
+}
+
+.data-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: left;
+  padding: 16px 20px;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.data-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.95rem;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+  background: var(--bg-surface);
+}
+
+.data-table td:first-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--blueprint-blue);
+}
+
+/* ═══ TIMELINE ════════════════════════════════════════════════ */
+
+.timeline {
+  position: relative;
+  padding-left: 60px;
+  margin: 40px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, 
+    var(--blueprint-blue) 0%,
+    var(--blueprint-cyan) 25%,
+    var(--blueprint-amber) 50%,
+    var(--blueprint-purple) 75%,
+    var(--blueprint-green) 100%
+  );
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -48px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--item-color);
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--item-color);
+}
+
+.timeline-item.t1 { --item-color: var(--blueprint-blue); }
+.timeline-item.t2 { --item-color: var(--blueprint-cyan); }
+.timeline-item.t3 { --item-color: var(--blueprint-amber); }
+.timeline-item.t4 { --item-color: var(--blueprint-purple); }
+.timeline-item.t5 { --item-color: var(--blueprint-green); }
+
+.timeline-header {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.timeline-content {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ═══ CALLOUT / INFOBOX ═══════════════════════════════════════ */
+
+.callout {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--callout-color);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 32px 0;
+}
+
+.callout.info { --callout-color: var(--blueprint-blue); }
+.callout.success { --callout-color: var(--blueprint-green); }
+.callout.warning { --callout-color: var(--blueprint-amber); }
+
+.callout-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.callout-content {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ═══ FOOTER ══════════════════════════════════════════════════ */
+
+.archive-footer {
+  background: var(--blueprint-bg);
+  color: white;
+  padding: 60px 40px;
+  margin-top: 120px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--blueprint-cyan);
+  margin-bottom: 16px;
+}
+
+.footer-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 32px;
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ═══ RESPONSIVE ══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .archive-title { font-size: 2.5rem; }
+  .section-title { font-size: 2rem; }
+  .archive-body { padding: 60px 24px; }
+  .archive-header { padding: 60px 24px 40px; }
+  .archive-nav { padding: 0 24px; }
+  .task-grid { grid-template-columns: 1fr; }
+  .timeline { padding-left: 40px; }
+}
+
+/* ═══ UTILITY CLASSES ═════════════════════════════════════════ */
+
+.text-center { text-align: center; }
+.mb-32 { margin-bottom: 32px; }
+.mt-64 { margin-top: 64px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════════════════════════ -->
+
+<header class="archive-header">
+  <div class="header-content">
+    <div class="archive-label">
+      <span>ENSI AI Club Archive</span>
+      <span>•</span>
+      <span>Academic Year 2025-2026</span>
+    </div>
+    <h1 class="archive-title">
+      <span class="highlight">ORBYX</span> Project<br>
+      Deep Learning From Scratch
+    </h1>
+    <p style="font-family: var(--font-body); font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-top: 24px; max-width: 700px;">
+      A complete educational journey from mathematical foundations to production deep learning systems. Built entirely in NumPy, tested on real datasets, benchmarked against PyTorch.
+    </p>
+    <div class="archive-meta">
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">12 Weeks</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tasks</span>
+        <span class="meta-value">5 Major Milestones</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Lines of Code</span>
+        <span class="meta-value">~2,000 LOC</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Final Deliverable</span>
+        <span class="meta-value">Complete Library</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════════════════ -->
+
+<nav class="archive-nav">
+  <div class="nav-content">
+    <a href="#overview" class="nav-link">Overview</a>
+    <a href="#timeline" class="nav-link">Timeline</a>
+    <a href="#task1" class="nav-link">Task 1</a>
+    <a href="#task2" class="nav-link">Task 2</a>
+    <a href="#task3" class="nav-link">Task 3</a>
+    <a href="#task4" class="nav-link">Task 4</a>
+    <a href="#task5" class="nav-link">Task 5</a>
+    <a href="#outcomes" class="nav-link">Outcomes</a>
+    <a href="#resources" class="nav-link">Resources</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN CONTENT
+     ═══════════════════════════════════════════════════════════ -->
+
+<main class="archive-body">
+
+  <!-- ═══ OVERVIEW SECTION ═══════════════════════════════════ -->
+  
+  <section class="section" id="overview">
+    <div class="section-header">
+      <div class="section-number">Section 01</div>
+      <h2 class="section-title">Project Overview</h2>
+      <p class="section-subtitle">Understanding deep learning by building it from the ground up</p>
+    </div>
+
+    <p class="prose">
+      The <strong>ORBYX Project</strong> is a semester-long educational initiative designed to take students from mathematical foundations to building a complete, working deep learning library. Unlike traditional ML courses that use frameworks as black boxes, ORBYX students <strong>implement everything themselves</strong> — from dot products and backpropagation to convolutional layers and residual networks.
+    </p>
+
+    <p class="prose">
+      This project is based on <em>Deep Learning from Scratch</em> by Seth Weidman (O'Reilly, 2019) and structured as five cumulative tasks, each building on the previous work. By the end, students have not just learned about neural networks — they've built one that matches PyTorch's accuracy on standard benchmarks.
+    </p>
+
+    <div class="callout info">
+      <div class="callout-title">📚 Educational Philosophy</div>
+      <div class="callout-content">
+        <p><strong>"What I cannot create, I do not understand."</strong> — Richard Feynman</p>
+        <p style="margin-top:12px">This project embodies Feynman's principle. Students who complete ORBYX understand deep learning at a level that 99% of practitioners never reach. They know why He initialization exists, how Adam's bias correction works, and what happens during backpropagation through a ResNet skip connection — because they implemented all of it themselves.</p>
+      </div>
+    </div>
+
+    <div class="callout success" style="margin-top:32px">
+      <div class="callout-title">🎯 Learning Outcomes</div>
+      <div class="callout-content">
+        By completing this project, students will:
+        <ul style="margin-top:12px; padding-left:24px; line-height:1.9">
+          <li>Implement backpropagation and gradient descent from mathematical first principles</li>
+          <li>Build optimizers (SGD, Momentum, Adam) with full understanding of their mechanics</li>
+          <li>Construct convolutional networks including im2col tricks for efficient computation</li>
+          <li>Design training pipelines with regularization, early stopping, and LR scheduling</li>
+          <li>Benchmark custom implementations against industry frameworks (PyTorch, Keras)</li>
+          <li>Write production-quality code with tests, documentation, and proper software engineering</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ TIMELINE SECTION ═══════════════════════════════════ -->
+  
+  <section class="section" id="timeline">
+    <div class="section-header">
+      <div class="section-number">Section 02</div>
+      <h2 class="section-title">Project Timeline</h2>
+      <p class="section-subtitle">A 12-week progression from foundations to production system</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item t1">
+        <div class="timeline-header">Task 1: Foundations (Weeks 1-2)</div>
+        <div class="timeline-content">
+          Dot product, chain rule, NumPy operations — the mathematical primitives. Students implement forward and backward passes for simple operations, setting the groundwork for all future work.
+        </div>
+      </div>
+
+      <div class="timeline-item t2">
+        <div class="timeline-header">Task 2: Fundamentals (Weeks 3-5)</div>
+        <div class="timeline-content">
+          Linear regression → 1-layer neural network → backpropagation → Adam optimizer. Students build their first trainable model and see gradient descent work in practice.
+        </div>
+      </div>
+
+      <div class="timeline-item t3">
+        <div class="timeline-header">Task 3: Training Dynamics (Weeks 6-8)</div>
+        <div class="timeline-content">
+          Loss functions, regularization (L2, Dropout), early stopping, learning rate scheduling, batch normalization. Students learn what separates research code from production systems.
+        </div>
+      </div>
+
+      <div class="timeline-item t4">
+        <div class="timeline-header">Task 4: Modern Architectures (Weeks 9-10)</div>
+        <div class="timeline-content">
+          Weight initialization, Conv2D with im2col, MaxPool, complete CNNs, ResNet with skip connections. Students implement the building blocks of modern computer vision.
+        </div>
+      </div>
+
+      <div class="timeline-item t5">
+        <div class="timeline-header">Task 5: Integration & Testing (Weeks 11-12)</div>
+        <div class="timeline-content">
+          Unify all components into a complete library. Train on MNIST, Fashion-MNIST, CIFAR-10, Housing. Benchmark against PyTorch and Keras. Write professional documentation. Present results.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ TASK CARDS GRID ════════════════════════════════════ -->
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">Section 03</div>
+      <h2 class="section-title">Task Breakdown</h2>
+      <p class="section-subtitle">Five cumulative milestones</p>
+    </div>
+
+    <div class="task-grid">
+
+      <!-- TASK 1 -->
+      <div class="task-card task-1" id="task1">
+        <div class="task-number">Task 01</div>
+        <h3 class="task-title">Foundations</h3>
+        <p class="task-description">
+          Mathematical primitives: dot product, chain rule, NumPy mastery. Build the foundation for all neural network operations.
+        </p>
+        <div class="task-topics">
+          <span class="topic-tag">Dot Product</span>
+          <span class="topic-tag">Chain Rule</span>
+          <span class="topic-tag">Gradients</span>
+          <span class="topic-tag">NumPy</span>
+        </div>
+        <div class="task-stats">
+          <div class="stat-item">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Exercises</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2</span>
+            <span class="stat-label">Weeks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">~100</span>
+            <span class="stat-label">LOC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK 2 -->
+      <div class="task-card task-2" id="task2">
+        <div class="task-number">Task 02</div>
+        <h3 class="task-title">Fundamentals</h3>
+        <p class="task-description">
+          Linear regression → neural network → backpropagation → Adam optimizer. First working model trained on real data.
+        </p>
+        <div class="task-topics">
+          <span class="topic-tag">Linear Regression</span>
+          <span class="topic-tag">Backpropagation</span>
+          <span class="topic-tag">ReLU vs Sigmoid</span>
+          <span class="topic-tag">Adam</span>
+        </div>
+        <div class="task-stats">
+          <div class="stat-item">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Tasks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Weeks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">~400</span>
+            <span class="stat-label">LOC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK 3 -->
+      <div class="task-card task-3" id="task3">
+        <div class="task-number">Task 03</div>
+        <h3 class="task-title">Training Dynamics</h3>
+        <p class="task-description">
+          Cross-entropy loss, L2 regularization, Dropout, early stopping, LR scheduling, BatchNorm. Production training pipelines.
+        </p>
+        <div class="task-topics">
+          <span class="topic-tag">Loss Functions</span>
+          <span class="topic-tag">Regularization</span>
+          <span class="topic-tag">Early Stopping</span>
+          <span class="topic-tag">BatchNorm</span>
+        </div>
+        <div class="task-stats">
+          <div class="stat-item">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Tasks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Weeks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">~600</span>
+            <span class="stat-label">LOC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK 4 -->
+      <div class="task-card task-4" id="task4">
+        <div class="task-number">Task 04</div>
+        <h3 class="task-title">Modern Architectures</h3>
+        <p class="task-description">
+          He/Xavier init, Conv2D with im2col, MaxPool, complete CNNs, ResNet with skip connections. Computer vision from scratch.
+        </p>
+        <div class="task-topics">
+          <span class="topic-tag">Weight Init</span>
+          <span class="topic-tag">Conv2D</span>
+          <span class="topic-tag">CNN</span>
+          <span class="topic-tag">ResNet</span>
+        </div>
+        <div class="task-stats">
+          <div class="stat-item">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Tasks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2</span>
+            <span class="stat-label">Weeks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">~600</span>
+            <span class="stat-label">LOC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TASK 5 -->
+      <div class="task-card task-5" id="task5">
+        <div class="task-number">Task 05</div>
+        <h3 class="task-title">Integration & Testing</h3>
+        <p class="task-description">
+          Unify into complete library. Test on 4 datasets. Compare against PyTorch/Keras. Write docs. Present final demo.
+        </p>
+        <div class="task-topics">
+          <span class="topic-tag">Integration</span>
+          <span class="topic-tag">Benchmarking</span>
+          <span class="topic-tag">Documentation</span>
+          <span class="topic-tag">Presentation</span>
+        </div>
+        <div class="task-stats">
+          <div class="stat-item">
+            <span class="stat-value">4</span>
+            <span class="stat-label">Phases</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">2</span>
+            <span class="stat-label">Weeks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">~300</span>
+            <span class="stat-label">LOC</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ TECHNICAL DETAILS ══════════════════════════════════ -->
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">Section 04</div>
+      <h2 class="section-title">Technical Architecture</h2>
+      <p class="section-subtitle">What students actually build</p>
+    </div>
+
+    <p class="prose">
+      The final deliverable is a complete Python package called <code>orbyx/</code> that can be pip-installed and used just like PyTorch or Keras. The library structure mirrors industry-standard frameworks:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Components</th>
+          <th>Complexity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>orbyx.layers</td>
+          <td>Linear, Conv2D, MaxPool2D, BatchNorm, Dropout, ReLU, Sigmoid, Tanh</td>
+          <td>~800 LOC</td>
+        </tr>
+        <tr>
+          <td>orbyx.nn</td>
+          <td>Module (base class), Sequential, ResidualBlock</td>
+          <td>~200 LOC</td>
+        </tr>
+        <tr>
+          <td>orbyx.optim</td>
+          <td>SGD, Momentum, Adam, LRScheduler (Step, Cosine, Warmup)</td>
+          <td>~300 LOC</td>
+        </tr>
+        <tr>
+          <td>orbyx.losses</td>
+          <td>MSELoss, MAELoss, CrossEntropyLoss (with softmax fusion)</td>
+          <td>~100 LOC</td>
+        </tr>
+        <tr>
+          <td>orbyx.trainer</td>
+          <td>Trainer, EarlyStopping, Metrics, History logging</td>
+          <td>~400 LOC</td>
+        </tr>
+        <tr>
+          <td>orbyx.utils</td>
+          <td>Data loaders, weight initialization, plotting utilities</td>
+          <td>~200 LOC</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout info" style="margin-top:40px">
+      <div class="callout-title">🔬 Verification & Testing</div>
+      <div class="callout-content">
+        <p>Every layer includes <strong>numerical gradient checks</strong> to verify backward pass correctness. Students compare finite-difference approximations against analytic gradients, ensuring relative error < 10⁻⁵. This catches bugs that would otherwise be invisible.</p>
+        <p style="margin-top:12px">The library is tested on 4 standard benchmarks:</p>
+        <ul style="margin-top:8px; padding-left:24px; line-height:1.8">
+          <li><strong>MNIST:</strong> Target 98%+ test accuracy (digit classification)</li>
+          <li><strong>Fashion-MNIST:</strong> Target 90%+ (clothing classification, harder)</li>
+          <li><strong>CIFAR-10:</strong> Target 70%+ (natural RGB images, requires ResNet)</li>
+          <li><strong>California Housing:</strong> Target RMSE < 0.7 (regression task)</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ OUTCOMES & ACHIEVEMENTS ════════════════════════════ -->
+
+  <section class="section" id="outcomes">
+    <div class="section-header">
+      <div class="section-number">Section 05</div>
+      <h2 class="section-title">Outcomes & Impact</h2>
+      <p class="section-subtitle">What students achieve by the end</p>
+    </div>
+
+    <div class="task-grid">
+      <div class="callout info">
+        <div class="callout-title">📦 Deliverable: Complete Library</div>
+        <div class="callout-content">
+          Students ship a production-ready Python package with proper documentation, unit tests, example notebooks, and benchmark scripts. The library matches PyTorch's accuracy on all test datasets (within ±0.5%).
+        </div>
+      </div>
+
+      <div class="callout success">
+        <div class="callout-title">🧠 Deep Understanding</div>
+        <div class="callout-content">
+          Students can explain — at the implementation level — how backpropagation works, why Adam converges faster than SGD, what skip connections do for gradient flow, and how batch normalization stabilizes training.
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">🔧 Engineering Skills</div>
+        <div class="callout-content">
+          Students gain software engineering experience: version control, test-driven development, API design, documentation, benchmarking, and performance analysis. These skills transfer directly to industry.
+        </div>
+      </div>
+    </div>
+
+    <p class="prose mt-64">
+      The ORBYX Project transforms students from framework <em>users</em> into framework <em>builders</em>. They don't just know how to call <code>model.fit()</code> — they understand what happens in every line of code executed when that method runs.
+    </p>
+
+    <div class="callout success" style="margin-top:40px">
+      <div class="callout-title">💡 Key Insight</div>
+      <div class="callout-content">
+        <p><strong>The gap between knowing about neural networks and understanding them is implementation.</strong></p>
+        <p style="margin-top:12px">Students who complete ORBYX have crossed that gap. They've debugged vanishing gradients, verified backward passes with numerical checks, and watched their handwritten optimizer converge on real data. That experience is irreplaceable.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ RESOURCES ══════════════════════════════════════════ -->
+
+  <section class="section" id="resources">
+    <div class="section-header">
+      <div class="section-number">Section 06</div>
+      <h2 class="section-title">Resources & References</h2>
+      <p class="section-subtitle">Essential materials for future cohorts</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Resource</th>
+          <th>Type</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Deep Learning from Scratch</td>
+          <td>📚 Book</td>
+          <td>Primary textbook (Seth Weidman, O'Reilly 2019)</td>
+        </tr>
+        <tr>
+          <td>github.com/SethHWeidman/DLFS_code</td>
+          <td>🐙 GitHub</td>
+          <td>Official reference implementation (Python)</td>
+        </tr>
+        <tr>
+          <td>github.com/karpathy/micrograd</td>
+          <td>🐙 GitHub</td>
+          <td>150-line autograd engine (study for architecture)</td>
+        </tr>
+        <tr>
+          <td>3Blue1Brown Neural Networks</td>
+          <td>🎥 YouTube</td>
+          <td>Visual intuition for backpropagation</td>
+        </tr>
+        <tr>
+          <td>Stanford CS231n</td>
+          <td>📖 Course</td>
+          <td>CNN lecture notes and assignments</td>
+        </tr>
+        <tr>
+          <td>pytorch.org/docs</td>
+          <td>📖 Docs</td>
+          <td>Study nn.Module API design</td>
+        </tr>
+        <tr>
+          <td>Kingma & Ba (2014)</td>
+          <td>📄 Paper</td>
+          <td>Adam optimizer original paper</td>
+        </tr>
+        <tr>
+          <td>Ioffe & Szegedy (2015)</td>
+          <td>📄 Paper</td>
+          <td>Batch Normalization paper</td>
+        </tr>
+        <tr>
+          <td>He et al. (2015)</td>
+          <td>📄 Paper</td>
+          <td>ResNet and He initialization</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout info" style="margin-top:40px">
+      <div class="callout-title">📁 Project Files</div>
+      <div class="callout-content">
+        All task HTML files, solution scripts, and documentation are maintained in the club's GitHub repository. Future cohorts should have access to:
+        <ul style="margin-top:12px; padding-left:24px; line-height:1.8">
+          <li><code>ORBYX_Task1.html</code> through <code>ORBYX_Task5.html</code> — Task specifications</li>
+          <li><code>solution_task2.py</code>, <code>solution_task3.py</code>, <code>solution_task4.py</code> — Reference solutions</li>
+          <li><code>ORBYX_Complete_Archive.html</code> — This document</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ LEGACY & CONTINUITY ════════════════════════════════ -->
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">Section 07</div>
+      <h2 class="section-title">For Future Generations</h2>
+      <p class="section-subtitle">Building on this foundation</p>
+    </div>
+
+    <p class="prose">
+      This project represents hundreds of hours of work by ENSI AI Club members in 2025-2026. It is documented here not just as a record, but as a <strong>starting point</strong> for future cohorts.
+    </p>
+
+    <div class="callout warning">
+      <div class="callout-title">🔄 Recommended Improvements for Future Years</div>
+      <div class="callout-content">
+        <ul style="padding-left:24px; line-height:1.9">
+          <li><strong>Extend Task 5:</strong> Add data augmentation, learning rate warm restarts (SGDR), or mixed-precision training</li>
+          <li><strong>New Task 6:</strong> Implement attention mechanisms and transformers from scratch</li>
+          <li><strong>Advanced architectures:</strong> EfficientNet, Vision Transformers (ViT), or UNet for segmentation</li>
+          <li><strong>Deployment module:</strong> Export models to ONNX, create REST API with FastAPI</li>
+          <li><strong>Distributed training:</strong> Data parallelism across multiple GPUs</li>
+          <li><strong>AutoML component:</strong> Implement hyperparameter optimization (grid search, Bayesian optimization)</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="prose mt-64">
+      The beauty of this project is that it's <strong>never truly finished</strong>. Every year, a new cohort can extend the library with cutting-edge techniques, deepen the documentation, or add entirely new capabilities. The codebase grows, the understanding deepens, and the legacy continues.
+    </p>
+
+    <div class="callout success" style="margin-top:40px">
+      <div class="callout-title">🎓 Final Advice for Future Students</div>
+      <div class="callout-content">
+        <p>When you struggle with this project — and you will — remember that every world-class machine learning engineer once had to figure out backpropagation for the first time. The confusion is part of the process. The bugs you'll debug, the gradients you'll check, the training curves you'll analyze — these are the experiences that transform students into engineers.</p>
+        <p style="margin-top:12px"><strong>Don't rush. Build slowly. Test thoroughly. Understand deeply.</strong></p>
+        <p style="margin-top:12px">When you finish, you'll have built something real. More importantly, you'll have become someone who <em>can</em> build.</p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+
+<footer class="archive-footer">
+  <div class="footer-content">
+    <div class="footer-logo">ORBYX</div>
+    <div class="footer-tagline">
+      ENSI AI Club · Academic Year 2025-2026<br>
+      Deep Learning From Scratch
+    </div>
+    <div class="footer-meta">
+      Archive compiled February 2026 · Maintained for future club generations<br>
+      "What I cannot create, I do not understand." — Richard Feynman
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
